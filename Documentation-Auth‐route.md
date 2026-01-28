@@ -16,3 +16,29 @@ The user is redirected to Google for authentication.
 
 ### Result
 User is redirected to Google OAuth authorization page.
+
+# Google OAuth Callback
+## Endpoint
+```
+GET /auth/google/callback
+```
+
+##Description
+Handles the Google OAuth callback.
+Validates state and PKCE verifier, creates or links a local user, issues a JWT and redirects the user to the correct client dashboard.
+
+### Authentication
+• OAuth 2.0 (Google)
+
+### Query Parameters
+• code (required): Authorization code returned by Google
+• state (required): State value (must match stored cookie)
+
+### Result
+• JWT is issued and stored as HTTP-only cookie
+• User is redirected based on role and target client
+
+### Error Responses
+• 400: Missing code or state
+• 400: Missing PKCE verifier
+• 401: Invalid or missing state
