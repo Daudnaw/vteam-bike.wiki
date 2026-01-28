@@ -46,3 +46,22 @@ Validates state and PKCE verifier, creates or links a local user, issues a JWT a
 • 400: Missing PKCE verifier
 
 • 401: Invalid or missing state
+
+# GitHub OAuth Login
+## Endpoint
+```
+GET /auth/github
+```
+
+## Description
+Starts the GitHub OAuth login flow.
+Stores a CSRF state value and redirects the user to GitHub.
+
+### Authentication
+• OAuth 2.0 (GitHub)
+
+### Query Parameters
+• to (optional): Target client (webb or app). Default is webb.
+
+### Result
+User is redirected to GitHub OAuth authorization page.
