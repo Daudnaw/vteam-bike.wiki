@@ -23,7 +23,7 @@ User is redirected to Google OAuth authorization page.
 GET /auth/google/callback
 ```
 
-##Description
+## Description
 Handles the Google OAuth callback.
 Validates state and PKCE verifier, creates or links a local user, issues a JWT and redirects the user to the correct client dashboard.
 
