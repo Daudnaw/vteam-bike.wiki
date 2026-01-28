@@ -65,3 +65,38 @@ Stores a CSRF state value and redirects the user to GitHub.
 
 ### Result
 User is redirected to GitHub OAuth authorization page.
+
+# GitHub OAuth Callback
+## Endpoint
+```
+GET /auth/github/callback
+```
+
+## Description
+Handles the GitHub OAuth callback.
+Validates state, exchanges code for an access token, fetches user profile and verified email, creates or links a local user, issues a JWT and redirects the user.
+
+### Authentication
+• OAuth 2.0 (GitHub)
+
+### Query Parameters
+• code (required): Authorization code returned by GitHub
+
+• state (required): State value (must match stored cookie)
+
+### Result
+• JWT is issued and stored as HTTP-only cookie
+
+• User is redirected based on role and target client
+
+### Error Responses
+• 400: Missing code or state
+
+• 400: No verified email from GitHub
+
+• 401: Invalid or missing state
+
+• 401: No access token returned from GitHub
+
+
+
