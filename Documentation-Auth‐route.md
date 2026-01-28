@@ -3,7 +3,6 @@
 ```
 GET /auth/google
 ```
-
 ## Description
 Starts the Google OAuth 2.0 login flow using PKCE.
 The user is redirected to Google for authentication.
@@ -139,6 +138,19 @@ Returns the created user without password fields.
 
 • password (required): Plain text password
 
+### Example Usage
+```
+POST /auth/register
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com",
+  "password": "secret123"
+}
+```
+
 ### Result
 • 201: User successfully registered
 
@@ -160,6 +172,17 @@ Authenticates a user using email and password and returns a JWT.
 • email (required): Email address
 
 • password (required): Plain text password
+
+### Example Usage
+```
+POST /auth/login
+Content-Type: application/json
+
+{
+  "email": "john.doe@example.com",
+  "password": "secret123"
+}
+```
 
 ### Result
 • 200: Authenticated user and JWT token
@@ -185,6 +208,18 @@ The user is identified using the sub claim from the JWT.
 • oldPassword (required): Current password
 
 • newPassword (required): New password
+
+### Example Usage
+```
+PUT /auth/change-password
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "oldPassword": "oldSecret",
+  "newPassword": "newSecret"
+}
+```
 
 ### Result
 • 200: Password updated successfully
@@ -227,6 +262,20 @@ Allowed fields:
 • password
 
 • salt
+
+### Example Usage
+```
+PUT /users/64cfd2a91a23e91d8c1e1234
+Authorization: Bearer <admin-token>
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com",
+  "role": "admin"
+}
+```
 
 ### Result
 • 200: User successfully updated
