@@ -98,5 +98,144 @@ Validates state, exchanges code for an access token, fetches user profile and ve
 
 • 401: No access token returned from GitHub
 
+# Get Current User
+## Endpoint
+```
+GET /auth/me
+```
+## Description
+Returns the currently authenticated user based on the JWT.
+Intended for third-party clients to retrieve session user information.
 
+### Authentication
+• Requires valid JWT
 
+### Result
+Returns the authenticated user as JSON.
+
+### Error Responses
+• 401: Unauthorized
+
+• 404: User not found
+
+# Register User
+## Endpoint
+```
+POST /auth/register
+```
+## Description
+Creates a new user account using email and password.
+Returns the created user without password fields.
+
+### Authentication
+• None
+
+### Request Body
+• firstName (required): User first name
+
+• lastName (required): User last name
+
+• email (required): Email address
+
+• password (required): Plain text password
+
+### Result
+• 201: User successfully registered
+
+### Error Responses
+• 400: Missing or invalid fields
+
+# Login User
+## Endpoint
+```
+POST /auth/login
+```
+## Description
+Authenticates a user using email and password and returns a JWT.
+
+### Authentication
+• None
+
+### Request Body
+• email (required): Email address
+
+• password (required): Plain text password
+
+### Result
+• 200: Authenticated user and JWT token
+
+### Error Responses
+• 400: Missing credentials
+
+• 401: Invalid credentials
+
+# Change Password
+## Endpoint
+```
+PUT /auth/change-password
+```
+## Description
+Changes the password of the currently authenticated user.
+The user is identified using the sub claim from the JWT.
+
+### Authentication
+• Requires valid JWT
+
+### Request Body
+• oldPassword (required): Current password
+
+• newPassword (required): New password
+
+### Result
+• 200: Password updated successfully
+
+### Error Responses
+• 400: Missing credentials
+
+• 401: Invalid password
+
+• 404: User not found
+
+# Update User (Admin only)
+## Endpoint
+```
+PUT /users/{id}
+```
+## Description
+Updates an existing user by user ID.
+This endpoint is restricted to administrators and does not allow updating password-related fields.
+
+### Authentication
+• Requires a valid authenticated session
+
+• Requires admin role
+
+### Path Parameters
+• id (required): User ID
+
+### Request Body
+Allowed fields:
+• firstName
+
+• lastName
+
+• email
+
+• role
+
+### Forbidden fields:
+• password
+
+• salt
+
+### Result
+• 200: User successfully updated
+
+### Error Responses
+• 400: Invalid payload
+
+• 401: Unauthorized
+
+• 403: Forbidden fields included
+
+• 404: User not found
