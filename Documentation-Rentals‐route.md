@@ -104,10 +104,15 @@ Also saves the trip history (movement positions) into the rental.
 
 Flow:
 	1.	Validates that the rental exists and belongs to the authenticated user
+
 	2.	Sends a STOP command to the scooter via WebSocket
+
 	3.	Sets endTime, extracts tripHistory, calculates base rental cost
+
 	4.	Calculates final price via handelPrice(...)
+
 	5.	Deducts the cost from the user’s credit
+
 	6.	Stores the final cost in the rental
 
 ### Authentication
