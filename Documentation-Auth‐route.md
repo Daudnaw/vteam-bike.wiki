@@ -32,13 +32,17 @@ Validates state and PKCE verifier, creates or links a local user, issues a JWT a
 
 ### Query Parameters
 • code (required): Authorization code returned by Google
+
 • state (required): State value (must match stored cookie)
 
 ### Result
 • JWT is issued and stored as HTTP-only cookie
+
 • User is redirected based on role and target client
 
 ### Error Responses
 • 400: Missing code or state
+
 • 400: Missing PKCE verifier
+
 • 401: Invalid or missing state
