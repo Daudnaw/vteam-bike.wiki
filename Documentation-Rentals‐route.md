@@ -103,6 +103,7 @@ Ends an active rental and calculates the final cost.
 Also saves the trip history (movement positions) into the rental.
 
 Flow:
+
 	1.	Validates that the rental exists and belongs to the authenticated user
 
 	2.	Sends a STOP command to the scooter via WebSocket
